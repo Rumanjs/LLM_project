@@ -117,17 +117,7 @@ elif menu == "Profile":
             "for pulmonary nodule analysis using CT scans."
         )
 
-    with st.sidebar.expander("GPUCommAI"):
-        st.write(
-            "AI-based GPU communication bottleneck prediction "
-            "system for data center optimization."
-        )
-
-    with st.sidebar.expander("RYNEX AI"):
-        st.write(
-            "AI-powered development platform integrating "
-            "intelligent coding agents and cybersecurity."
-        )
+    
 
     with st.sidebar.expander("AI Guardian"):
         st.write(
