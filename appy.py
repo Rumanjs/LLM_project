@@ -1,19 +1,56 @@
+import streamlit as st
+from groq import Groq
+
+st.set_page_config(page_title="myapp_llm", layout="centered")
+
+# Sidebar Navigation
+st.sidebar.title("Navigation")
+
+menu = st.sidebar.radio("Select Section", ["Page Info", "Profile"])
+
+# Page Information
+if menu == "Page Info":
+
+    st.sidebar.header("📚 Page Information")
+
+    st.sidebar.write("**Application:** AI Interview Assistant")
+
+    st.sidebar.write(
+        "This application generates frequently asked interview "
+        "questions and answers using Artificial Intelligence."
+    )
+
+    st.sidebar.subheader("Features")
+    st.sidebar.write("- Multiple job roles")
+    st.sidebar.write("- Custom difficulty levels")
+    st.sidebar.write("- Multiple AI models")
+    st.sidebar.write("- Custom number of questions")
+    st.sidebar.write("- AI-generated interview answers")
+
+    st.sidebar.subheader("Technologies Used")
+    st.sidebar.write("- Python")
+    st.sidebar.write("- Streamlit")
+    st.sidebar.write("- Groq API")
+    st.sidebar.write("- Large Language Models")
+    st.sidebar.write("- GitHub")
+
+# Developer Profile
 elif menu == "Profile":
 
     st.sidebar.header("👨‍💻 Developer Profile")
 
     st.sidebar.subheader("Ruman K")
-    st.sidebar.caption("AI Engineer | Aspiring Applied AI Researcher")
+    st.sidebar.caption("Aspiring AI Engineer | Applied AI Researcher")
 
     st.sidebar.divider()
 
     st.sidebar.subheader("📖 About Me")
 
     st.sidebar.write(
-        "I am a passionate Artificial Intelligence and Machine Learning "
-        "engineering student with a strong interest in developing intelligent "
-        "systems, conducting AI research, and solving real-world problems "
-        "through innovative technologies."
+        "I am an Artificial Intelligence and Machine Learning "
+        "engineering student passionate about AI research, "
+        "intelligent systems, cybersecurity, and developing "
+        "innovative solutions to real-world problems."
     )
 
     st.sidebar.divider()
@@ -33,41 +70,42 @@ elif menu == "Profile":
 
     st.sidebar.divider()
 
-    st.sidebar.subheader("💻 Programming Skills")
+    st.sidebar.subheader("💻 Technical Skills")
 
-    st.sidebar.write("- Python")
-    st.sidebar.write("- C Programming")
-    st.sidebar.write("- C++")
-    st.sidebar.write("- SQL")
-    st.sidebar.write("- HTML, CSS and JavaScript")
+    with st.sidebar.expander("Programming Languages"):
+        st.write("- Python")
+        st.write("- C")
+        st.write("- C++")
+        st.write("- SQL")
+        st.write("- JavaScript")
+        st.write("- HTML and CSS")
 
-    st.sidebar.subheader("🧠 AI and Machine Learning")
+    with st.sidebar.expander("Artificial Intelligence"):
+        st.write("- Machine Learning")
+        st.write("- Deep Learning")
+        st.write("- Generative AI")
+        st.write("- Agentic AI")
+        st.write("- Large Language Models")
+        st.write("- Natural Language Processing")
+        st.write("- Computer Vision")
+        st.write("- Explainable AI")
+        st.write("- AI Security")
 
-    st.sidebar.write("- Artificial Intelligence")
-    st.sidebar.write("- Machine Learning")
-    st.sidebar.write("- Deep Learning")
-    st.sidebar.write("- Natural Language Processing")
-    st.sidebar.write("- Computer Vision")
-    st.sidebar.write("- Generative AI")
-    st.sidebar.write("- Large Language Models")
-    st.sidebar.write("- Agentic AI")
-    st.sidebar.write("- Explainable AI")
-    st.sidebar.write("- AI Security")
-
-    st.sidebar.subheader("🛠️ Tools and Technologies")
-
-    st.sidebar.write("- PyTorch")
-    st.sidebar.write("- Scikit-learn")
-    st.sidebar.write("- NumPy and Pandas")
-    st.sidebar.write("- MONAI")
-    st.sidebar.write("- FastAPI and Flask")
-    st.sidebar.write("- Streamlit")
-    st.sidebar.write("- MongoDB and MySQL")
-    st.sidebar.write("- Docker")
-    st.sidebar.write("- Git and GitHub")
-    st.sidebar.write("- VS Code")
-    st.sidebar.write("- Linux and WSL")
-    st.sidebar.write("- Power BI")
+    with st.sidebar.expander("Tools and Technologies"):
+        st.write("- PyTorch")
+        st.write("- Scikit-learn")
+        st.write("- NumPy and Pandas")
+        st.write("- MONAI")
+        st.write("- FastAPI")
+        st.write("- Flask")
+        st.write("- Streamlit")
+        st.write("- MongoDB")
+        st.write("- MySQL")
+        st.write("- Docker")
+        st.write("- Git and GitHub")
+        st.write("- Linux and WSL")
+        st.write("- Power BI")
+        st.write("- VS Code")
 
     st.sidebar.divider()
 
@@ -75,49 +113,39 @@ elif menu == "Profile":
 
     with st.sidebar.expander("PulmoXAI"):
         st.write(
-            "An explainable and uncertainty-aware AI framework "
-            "for pulmonary nodule analysis using CT scans, "
-            "deep learning and medical imaging techniques."
+            "Explainable and uncertainty-aware AI framework "
+            "for pulmonary nodule analysis using CT scans."
         )
 
     with st.sidebar.expander("GPUCommAI"):
         st.write(
-            "An AI-based GPU communication bottleneck prediction "
-            "system designed to improve data center performance."
-        )
-
-    with st.sidebar.expander("AI Guardian"):
-        st.write(
-            "An AI security framework focused on prompt injection "
-            "detection and secure AI agent operations."
+            "AI-based GPU communication bottleneck prediction "
+            "system for data center optimization."
         )
 
     with st.sidebar.expander("RYNEX AI"):
         st.write(
-            "An AI-powered development platform focused on "
+            "AI-powered development platform integrating "
             "intelligent coding agents and cybersecurity."
         )
 
+    with st.sidebar.expander("AI Guardian"):
+        st.write(
+            "AI security framework for prompt injection "
+            "detection and secure agent operations."
+        )
+
     with st.sidebar.expander("TraceMind"):
-        st.write("An artificial intelligence project initiative.")
+        st.write("Artificial Intelligence research project initiative.")
 
     with st.sidebar.expander("RESQ-MAP"):
-        st.write(
-            "An emergency response platform connecting citizens, "
-            "volunteers and administrators."
-        )
+        st.write("Intelligent emergency response and management platform.")
 
     with st.sidebar.expander("She-Guardian 360"):
-        st.write(
-            "An AI-powered women's safety platform featuring "
-            "emergency assistance and threat detection."
-        )
+        st.write("AI-powered women's safety and emergency assistance platform.")
 
     with st.sidebar.expander("SecureDeploy AI"):
-        st.write(
-            "An AI-driven project focused on secure software "
-            "deployment and security validation."
-        )
+        st.write("AI-driven secure software deployment platform.")
 
     st.sidebar.divider()
 
@@ -126,7 +154,7 @@ elif menu == "Profile":
     st.sidebar.write("- Applied Artificial Intelligence")
     st.sidebar.write("- AI in Healthcare")
     st.sidebar.write("- Medical Image Analysis")
-    st.sidebar.write("- Explainable and Trustworthy AI")
+    st.sidebar.write("- Explainable AI")
     st.sidebar.write("- Autonomous AI Agents")
     st.sidebar.write("- AI and Cybersecurity")
     st.sidebar.write("- GPU Performance Optimization")
@@ -140,32 +168,15 @@ elif menu == "Profile":
     st.sidebar.write("- IEEE Coding Competition Participation")
     st.sidebar.write("- Bangalore Tech Summit 2026")
     st.sidebar.write("- Technical Hackathons and Ideathons")
-    st.sidebar.write("- AI Research and Project Development")
     st.sidebar.write("- Python Technical Training")
-
-    st.sidebar.divider()
-
-    st.sidebar.subheader("🎯 Career Objectives")
-
-    st.sidebar.write(
-        "My goal is to become an exceptional AI Engineer and "
-        "Applied AI Researcher, specializing in Generative AI, "
-        "Agentic AI and AI Security."
-    )
-
-    st.sidebar.write(
-        "I aspire to pursue higher education in Artificial "
-        "Intelligence and Machine Learning, contribute to "
-        "international research publications, and develop "
-        "scalable AI solutions for real-world challenges."
-    )
+    st.sidebar.write("- AI Research and Development")
 
     st.sidebar.divider()
 
     st.sidebar.subheader("🌟 Personal Strengths")
 
-    st.sidebar.write("- Research-oriented mindset")
     st.sidebar.write("- Problem-solving")
+    st.sidebar.write("- Research-oriented mindset")
     st.sidebar.write("- Innovation and creativity")
     st.sidebar.write("- Continuous learning")
     st.sidebar.write("- Team collaboration")
@@ -173,10 +184,82 @@ elif menu == "Profile":
 
     st.sidebar.divider()
 
-    st.sidebar.info(
-        "My Vision: To move beyond conventional AI applications "
-        "and build intelligent, secure, and impactful technologies "
-        "that contribute to the future of humanity."
+    st.sidebar.subheader("🎯 Career Objectives")
+
+    st.sidebar.write(
+        "To become an AI Engineer and Applied AI Researcher "
+        "specializing in Generative AI, Agentic AI and AI Security."
     )
 
-    st.sidebar.caption("Designed by Ruman K © 2026")
+    st.sidebar.write(
+        "To pursue higher education in Artificial Intelligence "
+        "and Machine Learning and contribute to international "
+        "research publications and innovative AI solutions."
+    )
+
+    st.sidebar.info(
+        "My Vision: To build intelligent, secure, scalable "
+        "and impactful technologies for the future."
+    )
+
+    st.sidebar.caption("Ruman K © 2026")
+
+
+# Main Application
+st.title("AI Interview Assistant")
+st.caption("Launched by Fiza")
+st.caption("This application generates Questions and Answers for Interviews")
+
+role = st.selectbox(
+    "Job role",
+    [
+        "Python Developer",
+        "ML Developer",
+        "Data Analyst",
+        "Software Engineer",
+        "Network Engineer"
+    ]
+)
+
+difficulty = st.selectbox(
+    "Difficulty",
+    ["Beginner", "Intermediate", "Advanced"]
+)
+
+mymodel = st.selectbox(
+    "Model",
+    [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b"
+    ]
+)
+
+num_questions = st.slider("Number of Questions", 1, 10, 5)
+
+key = st.secrets["GROQ_API_KEY"]
+
+prompt = f"Give {num_questions} frequently asked interview questions with answers for the job role {role} with {difficulty} difficulty level."
+
+client = Groq(api_key=key)
+
+if st.button("Generate"):
+
+    response = client.chat.completions.create(
+        model=mymodel,
+        messages=[
+            {
+                "role": "system",
+                "content": "You are an expert and experienced Technical Interviewer"
+            },
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        temperature=0.3
+    )
+
+    st.write(response.choices[0].message.content)
+
+st.caption("Powered by GitHub and Streamlit")
