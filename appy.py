@@ -156,7 +156,6 @@ elif menu == "Profile":
 
     st.sidebar.write("- Smart India Hackathon 2026 Shortlisted")
     st.sidebar.write("- IEEE Coding Competition Participation")
-    st.sidebar.write("- Bangalore Tech Summit 2026")
     st.sidebar.write("- Technical Hackathons and Ideathons")
     st.sidebar.write("- Python Technical Training")
     st.sidebar.write("- AI Research and Development")
